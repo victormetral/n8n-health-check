@@ -2,7 +2,7 @@
 
 [English](0001-checklist-before-script.md) · **Français**
 
-- Statut : acceptée
+- Statut : acceptée, complétée par l'[ADR-0003](0003-script-after-first-real-run.fr.md)
 - Date : 2026-12-03
 
 ## Contexte

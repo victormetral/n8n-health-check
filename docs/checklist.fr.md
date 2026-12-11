@@ -14,7 +14,7 @@ Toutes les commandes supposent Docker Compose avec un service nommé `n8n`. Chan
 
 ```bash
 docker compose exec n8n n8n --version
-grep --line-number "image:" docker-compose.yml
+docker compose config --images   # marche quel que soit le nom du fichier compose
 ```
 
 - [ ] Notez la version exacte dans le rapport.

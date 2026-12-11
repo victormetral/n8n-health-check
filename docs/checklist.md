@@ -14,7 +14,7 @@ All commands assume Docker Compose with a service named `n8n`. Change the servic
 
 ```bash
 docker compose exec n8n n8n --version
-grep --line-number "image:" docker-compose.yml
+docker compose config --images   # works whatever the compose file is called
 ```
 
 - [ ] Note the exact version in the report.
