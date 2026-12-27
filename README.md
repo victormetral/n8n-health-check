@@ -18,7 +18,7 @@
 | [docs/checklist.md](docs/checklist.md) | Step-by-step checks with the exact commands, all read-only |
 | [scripts/n8n-health-check.sh](scripts/n8n-health-check.sh) | Runs the checklist in one go: checks, full backup, restore test, report |
 | [templates/report.md](templates/report.md) | The report to fill in: every finding rated Red, Orange or Green |
-| [docs/case-study-2026-12.md](docs/case-study-2026-12.md) | A real instance, two health checks six days apart |
+| [docs/case-study-2026-12.md](docs/case-study-2026-12.md) | A real instance, three health checks in three weeks |
 | [docs/adr](docs/adr) | The decisions behind this project |
 
 ## How to use it
@@ -62,7 +62,7 @@ It asks at most three things: the Migration Report counts (2.x only), whether th
 
 - Written for n8n 2.x and 3.x self-hosted with Docker Compose; commands may need small changes for other setups.
 - The v3 Migration Report only exists on n8n 2.x (from 2.39) and is gone from 3.5.0: run it before you update.
-- The script knows the advisory written at its top (10 December 2026 today): update the `FIXED_*` values with each new advisory.
+- The script knows the advisory written at its top (23 December 2026 today): update the `FIXED_*` values with each new advisory.
 - With PostgreSQL, the script does not back up the database: use `pg_dump` (rated Orange).
 - The script runs on macOS (bash 3.2) and Linux; it needs Docker with the compose plugin, and pulls the small `alpine:3` image for the archive.
 - This is a checklist, not a guarantee: a passing check means the item was verified on the day of the check.
