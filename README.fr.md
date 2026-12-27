@@ -18,7 +18,7 @@
 | [docs/checklist.fr.md](docs/checklist.fr.md) | Les vérifications pas à pas, avec les commandes exactes, toutes en lecture seule |
 | [scripts/n8n-health-check.sh](scripts/n8n-health-check.sh) | Suit la liste d'un seul coup : vérifications, sauvegarde complète, test de restauration, rapport |
 | [templates/report.fr.md](templates/report.fr.md) | Le rapport à remplir : chaque constat classé rouge, orange ou vert |
-| [docs/case-study-2026-12.fr.md](docs/case-study-2026-12.fr.md) | Une vraie instance, deux bilans à six jours d'écart |
+| [docs/case-study-2026-12.fr.md](docs/case-study-2026-12.fr.md) | Une vraie instance, trois bilans en trois semaines |
 | [docs/adr](docs/adr) | Les décisions derrière ce projet |
 
 ## Mode d'emploi
@@ -62,7 +62,7 @@ Il demande trois choses au plus : les compteurs du rapport de migration (2.x seu
 
 - Écrit pour n8n 2.x et 3.x auto-hébergé avec Docker Compose ; les commandes peuvent demander de petits ajustements ailleurs.
 - Le rapport de migration v3 n'existe qu'en n8n 2.x (à partir de 2.39) et disparaît à partir de 3.5.0 : lancez-le avant de mettre à jour.
-- Le script connaît le bulletin écrit en haut du fichier (10 décembre 2026 aujourd'hui) : mettez à jour les valeurs `FIXED_*` à chaque nouveau bulletin.
+- Le script connaît le bulletin écrit en haut du fichier (23 décembre 2026 aujourd'hui) : mettez à jour les valeurs `FIXED_*` à chaque nouveau bulletin.
 - Avec PostgreSQL, le script ne sauvegarde pas la base : utilisez `pg_dump` (classé orange).
 - Le script tourne sur macOS (bash 3.2) et Linux ; il demande Docker avec l'extension compose, et télécharge la petite image `alpine:3` pour l'archive.
 - C'est une liste de contrôle, pas une garantie : une vérification réussie veut dire que le point était vérifié le jour du bilan.

@@ -28,12 +28,12 @@ HELPER_IMAGE="alpine:3"
 NODE_UID="1000:1000" # the "node" user of the n8n image
 
 # Latest n8n security advisory known to this script (update it with each new advisory).
-ADVISORY="n8n security update, 10 December 2026 (2 High: stored XSS in credential expressions, prototype pollution with code execution)"
-ADVISORY_URL="https://community.n8n.io/t/security-update-10-december-2026/335101"
-FIXED_1="1.123.106"
-FIXED_2="2.50.9"
-FIXED_3_STABLE="3.5.6"
-FIXED_3_BETA="3.6.1"
+ADVISORY="n8n security update, 23 December 2026 (5 High: main-process memory exposed through binary data, community packages still loaded when disabled, code execution through the Edit Image node, Code node HTTP agent options and the Onfleet node)"
+ADVISORY_URL="https://community.n8n.io/t/security-update-23-december-2026/339735"
+FIXED_1="1.123.112"
+FIXED_2="2.50.19"
+FIXED_3_STABLE="3.7.5"
+FIXED_3_BETA="3.8.1"
 
 RED=0
 ORANGE=0
@@ -135,7 +135,10 @@ MINOR="${MINOR%%.*}"
 case "$MAJOR" in
   1) FIXED="$FIXED_1" ;;
   2) FIXED="$FIXED_2" ;;
-  3) if [ "${MINOR:-0}" -ge 6 ] 2>/dev/null; then FIXED="$FIXED_3_BETA"; else FIXED="$FIXED_3_STABLE"; fi ;;
+  3) # The beta line is the minor version of FIXED_3_BETA (3.8 for 3.8.1), so nothing changes here at each advisory.
+     BETA_MINOR="${FIXED_3_BETA#*.}"
+     BETA_MINOR="${BETA_MINOR%%.*}"
+     if [ "${MINOR:-0}" -ge "$BETA_MINOR" ] 2>/dev/null; then FIXED="$FIXED_3_BETA"; else FIXED="$FIXED_3_STABLE"; fi ;;
   *) FIXED="" ;;
 esac
 if [ -z "$FIXED" ]; then
